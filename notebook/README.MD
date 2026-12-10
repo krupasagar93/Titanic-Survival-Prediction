@@ -1,111 +1,162 @@
-
-# Titanic Survival Prediction | Machine Learning Project
+# Titanic Survival Prediction
 
 ## Project Overview
-This project predicts whether a passenger survived the Titanic disaster using machine learning classification algorithms. It uses passenger information such as age, gender, passenger class, fare, family size, and cabin availability.
+Developed a Machine Learning classification model to predict whether a passenger survived the Titanic disaster using passenger information such as age, gender, passenger class, fare, and family details.
 
-## Objectives
-- Analyze passenger data and survival patterns.
-- Handle missing values and perform data cleaning.
-- Create meaningful features to improve prediction.
-- Train and compare multiple machine learning models.
-- Evaluate model performance using classification metrics.
-- Generate predictions for unseen passenger data.
-
-## Dataset
-**Source:** [Kaggle Titanic Competition](https://www.kaggle.com/competitions/titanic/data)
-
-- Training data: 891 records
-- Test data: 418 records
-- Target variable: `Survived`
-  - 0 = Did not survive
+## Dataset Information
+- Training Records: 891
+- Features Used: 11
+- Target Variable: Survived
+- Survival Classes:
+  - 0 = Not Survived
   - 1 = Survived
+
+### Target Distribution
+
+| Category | Passengers | Percentage |
+|---|---:|---:|
+| Not Survived (0) | 549 | 61.62% |
+| Survived (1) | 342 | 38.38% |
+| Total | 891 | 100% |
 
 ## Technologies Used
 - Python
-- Pandas and NumPy
-- Matplotlib and Seaborn
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
 - Scikit-learn
 - Jupyter Notebook
 
-## Project Workflow
-1. Data collection and loading
-2. Exploratory Data Analysis (EDA)
-3. Missing value treatment
-4. Feature engineering
-5. Categorical encoding and preprocessing
-6. Model training
-7. Model evaluation
-8. Model comparison
-9. Final prediction and Kaggle submission
+## Data Preprocessing
+- Identified and analyzed missing values.
+- Handled missing numerical values using Median Imputation.
+- Handled missing categorical values using Most Frequent Imputation.
+- Applied StandardScaler to numerical features.
+- Applied OneHotEncoder to categorical features.
+- Used ColumnTransformer and Pipeline for preprocessing.
+
+### Missing Values Analysis
+
+| Feature | Missing Values |
+|---|---:|
+| Age | 177 |
+| Cabin | 687 |
+| Embarked | 2 |
 
 ## Feature Engineering
-Created additional features:
-- Title extracted from passenger name
-- FamilySize = SibSp + Parch + 1
-- IsAlone = whether the passenger travelled alone
-- HasCabin = whether cabin information was available
+Created additional features to improve model performance:
 
-## Machine Learning Models
+- Title: Extracted passenger titles from names.
+- FamilySize: Combined siblings, spouses, parents, and children.
+- IsAlone: Identified passengers travelling alone.
+- HasCabin: Identified passengers with cabin information.
+
+### Selected Features (11)
+1. Pclass
+2. Sex
+3. Age
+4. Fare
+5. SibSp
+6. Parch
+7. FamilySize
+8. IsAlone
+9. HasCabin
+10. Embarked
+11. Title
+
+## Model Development
+
+Developed and compared two classification algorithms:
+
 1. Logistic Regression
 2. Random Forest Classifier
 
+### Model Configuration
+
+**Logistic Regression**
+- Maximum Iterations: 1000
+
+**Random Forest**
+- Number of Estimators: 300
+- Maximum Depth: 8
+- Random State: 42
+
+## Train-Test Split
+- Training Records: 712
+- Validation Records: 179
+- Validation Size: 20%
+- Random State: 42
+- Stratified Sampling: Enabled
+
 ## Model Performance
 
-| Metric | Logistic Regression | Random Forest |
+Evaluated both models using Accuracy, Precision, Recall, and F1 Score.
+
+| Evaluation Metric | Logistic Regression | Random Forest |
 |---|---:|---:|
-| Accuracy | [Add value] | [Add value] |
-| Precision | [Add value] | [Add value] |
-| Recall | [Add value] | [Add value] |
-| F1-score | [Add value] | [Add value] |
-| 5-fold CV accuracy | [Add value] | [Add value] |
+| Accuracy | 83.24% | 81.01% |
+| Precision | 0.800 | 0.787 |
+| Recall | 0.754 | 0.696 |
+| F1 Score | 0.776 | 0.738 |
 
-*Values should come from your actual validation and cross-validation results.*
+### 5-Fold Cross-Validation
 
-## Evaluation
-- Confusion matrix
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- 5-fold stratified cross-validation
+| Model | Mean CV Accuracy |
+|---|---:|
+| Logistic Regression | 82.83% |
+| Random Forest | 83.28% |
 
-## Results
-The models were compared using validation metrics and cross-validation. The best-performing model was selected to generate survival predictions for the 418 unseen test records.
+## Final Model Selection
 
-**Best Model:** [Add model name]
+**Selected Model: Random Forest Classifier**
 
-**Validation Accuracy:** [Add actual percentage]
+Random Forest was selected based on its higher mean 5-fold cross-validation accuracy.
 
-**Kaggle Score:** [Add only after submitting, if available]
+- Cross-validation Accuracy: 83.28%
+- Logistic Regression Cross-validation Accuracy: 82.83%
+
+The final selected pipeline was retrained using all 891 labelled training records and used to generate predictions for the separate test dataset.
+
+## Project Workflow
+1. Data Collection and Loading
+2. Exploratory Data Analysis
+3. Missing Value Analysis
+4. Data Preprocessing
+5. Feature Engineering
+6. Model Training
+7. Model Evaluation
+8. Cross-Validation
+9. Final Model Selection
+10. Test Dataset Prediction
 
 ## Project Structure
+
 ```text
 Titanic-Survival-Prediction/
+│
 ├── data/
 │   ├── train.csv
 │   └── test.csv
-├── notebook/
-│   └── Titanic.ipynb
+│
+├── Titanic-Survival-Prediction.ipynb
+│
 ├── README.md
+│
 └── requirements.txt
 ```
 
-## How to Run
-1. Clone this repository.
-2. Install the required dependencies:
-   `pip install -r requirements.txt`
-3. Download the Titanic dataset from Kaggle.
-4. Place the CSV files inside the `data` folder.
-5. Open `notebook/Titanic.ipynb`.
-6. Run all notebook cells.
+## Key Skills Demonstrated
+- Exploratory Data Analysis (EDA)
+- Data Cleaning
+- Missing Value Treatment
+- Feature Engineering
+- Data Preprocessing
+- Classification Algorithms
+- Model Evaluation
+- Cross-Validation
+- Scikit-learn Pipelines
 
-## Future Improvements
-- Hyperparameter tuning
-- Advanced ensemble methods
-- Improved feature selection
-- Model deployment using Flask
+## Conclusion
 
-## Author
-Data Science | Machine Learning | Python
-
+Built an end-to-end Titanic survival classification workflow, compared Logistic Regression and Random Forest models, and selected Random Forest based on cross-validation performance of 83.28%.
